@@ -1,0 +1,26 @@
+- name: Practice Ansible data types
+  hosts: local
+  gather_facts: false
+
+  vars:
+    app_name: "nginx"
+    app_port: 8080
+    install_app: true
+
+    packages:
+      - nginx
+      - git
+
+    app:
+      name: nginx
+      port: 8080
+
+  tasks:
+    - name: Display all data types
+      ansible.builtin.debug:
+        msg:
+          - "String: {{ app_name }}"
+          - "Integer: {{ app_port }}"
+          - "Boolean: {{ install_app }}"
+          - "List: {{ packages }}"
+          - "Dictionary: {{ app }}"

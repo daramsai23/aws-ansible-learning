@@ -1,0 +1,8 @@
+- name: Practice argument variables
+  hosts: local
+  gather_facts: false
+
+  tasks:
+    - name: Display application details
+      ansible.builtin.debug:
+        msg: "App is {{ app_name }} and port is {{ app_port }}"

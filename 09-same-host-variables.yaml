@@ -1,0 +1,8 @@
+- name: Practice different host variables
+  hosts: practice
+  gather_facts: false
+
+  tasks:
+    - name: Display host variables
+      ansible.builtin.debug:
+        msg: "Host={{ inventory_hostname }}, App={{ app_name }}, Port={{ app_port }}"

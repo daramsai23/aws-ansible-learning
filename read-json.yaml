@@ -1,0 +1,22 @@
+
+- name: Read data from JSON file
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    server_data: "{{ lookup('ansible.builtin.file', './mydata.json') | from_json }}"
+
+  tasks:
+    - name: Display application name
+      ansible.builtin.debug:
+        msg: "Application is {{ server_data.app_name }}"
+
+    - name: Display application port
+      ansible.builtin.debug:
+        msg: "Application port is {{ server_data.app_port }}"
+
+    - name: Check operating system family
+      ansible.builtin.debug:
+        msg: "This is a RedHat family system"
+      when: server_data.os_family == "RedHat"

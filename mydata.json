@@ -1,0 +1,6 @@
+
+{
+  "os_family": "RedHat",
+  "app_name": "nginx",
+  "app_port": 8080
+}

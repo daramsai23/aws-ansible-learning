@@ -1,0 +1,12 @@
+- name: Practice Ansible when conditions
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+    app_port: 80
+
+  tasks:
+    - name: Check if app port is 80
+      ansible.builtin.debug:
+        msg: "The application port is 80"
+      when: app_port == 80

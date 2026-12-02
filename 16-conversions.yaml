@@ -1,0 +1,33 @@
+- name: Practice string, list and dictionary conversions
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+    package_string: "nginx,git,docker"
+
+    app_config:
+      app_name: nginx
+      app_port: "8080"
+      environment: dev
+
+    app_items:
+      - key: app_name
+        value: nginx
+      - key: app_port
+        value: "8080"
+      - key: environment
+        value: dev
+
+  tasks:
+    # Task 1 is disabled
+    # - name: Convert string to list
+    #   ansible.builtin.debug:
+    #     msg: "{{ package_string | split(',') }}"
+
+    - name: Convert dictionary to list
+      ansible.builtin.debug:
+        msg: "{{ app_config | dict2items }}"
+
+    - name: Convert list to dictionary
+      ansible.builtin.debug:
+        msg: "{{ app_items | items2dict }}"

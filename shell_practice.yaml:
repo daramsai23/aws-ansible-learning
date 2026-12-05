@@ -1,0 +1,14 @@
+---
+- name: Practice shell module
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Print current user and directory
+      ansible.builtin.shell: whoami && pwd
+      register: result
+
+    - name: Display output
+      ansible.builtin.debug:
+        var: result.stdout

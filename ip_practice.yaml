@@ -1,0 +1,16 @@
+---
+- name: Practice IP address validation
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    ip_addresses:
+      - "192.168.1.10"
+      - "192.168.1123.10"
+
+  tasks:
+    - name: Check IP addresses
+      ansible.builtin.debug:
+        msg: "{{ item | ansible.utils.ipaddr }}"
+      loop: "{{ ip_addresses }}"

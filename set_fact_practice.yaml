@@ -1,0 +1,21 @@
+---
+- name: Practice set_fact
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    package_string: "nginx,docker,git"
+
+  app_details:
+    app_name: nginx
+    environment: development
+
+  tasks:
+    - name: Create a list variable
+      ansible.builtin.set_fact:
+        package_list: "{{ package_string | split(',') }}"
+
+    - name: Display the variable
+      ansible.builtin.debug:
+        msg: "{{ package_list }}"

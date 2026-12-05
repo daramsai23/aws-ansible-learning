@@ -1,0 +1,8 @@
+---
+- name: Display application name
+  ansible.builtin.debug:
+    msg: "Application is nginx"
+
+- name: Display environment
+  ansible.builtin.debug:
+    msg: "Environment is development"

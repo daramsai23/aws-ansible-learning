@@ -1,0 +1,9 @@
+---
+- name: Practice include_tasks
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Include application tasks
+      ansible.builtin.include_tasks: app_tasks.yaml

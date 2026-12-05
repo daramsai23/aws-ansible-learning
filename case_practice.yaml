@@ -1,0 +1,17 @@
+---
+- name: Practice lower and upper filters
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    app_name: "AnsibleDevOps"
+
+  tasks:
+    - name: Convert to lowercase
+      ansible.builtin.debug:
+        msg: "{{ app_name | lower }}"
+
+    - name: Convert to uppercase
+      ansible.builtin.debug:
+        msg: "{{ app_name | upper }}"

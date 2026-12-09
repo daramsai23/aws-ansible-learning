@@ -1,0 +1,24 @@
+
+---
+- name: Create EC2 instances using loop
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Create EC2 instances
+      amazon.aws.ec2_instance:
+        name: "{{ item }}"
+        instance_type: t3.micro
+        image_id: ami-03131b864b200af53
+        security_group: sg-0b3ec0ad4a5886308
+        region: us-east-1
+        count: 1
+        state: present
+      loop:
+        - roboshop-dev
+      register: ec2_result
+
+    - name: Display complete result
+      ansible.builtin.debug:
+        var: ec2_result
